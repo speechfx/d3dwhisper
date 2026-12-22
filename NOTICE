@@ -1,0 +1,6 @@
+d3dwhisper
+
+Written with these as teachers; no code was copied from them:
+- Const-me/Whisper (https://github.com/Const-me/Whisper, MPL-2.0): speech recognition with Direct3D 11 compute shaders; matrices in panels.
+- jinfer-parakeet of qxotic (https://github.com/qxoticai/qxotic, Apache-2.0): the structure of the Parakeet models, the windows for long sound and the watchdog of the decoder follow it.
+- whisper.cpp (https://github.com/ggml-org/whisper.cpp, MIT) and OpenAI's Whisper (https://github.com/openai/whisper, MIT): the model files, the rules for times.

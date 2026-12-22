@@ -1,0 +1,5 @@
+target/
+prp/
+CLAUDE.md
+.claude/
+compare.sh

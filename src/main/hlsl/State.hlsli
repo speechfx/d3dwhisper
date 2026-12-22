@@ -1,0 +1,12 @@
+#define FRAME 0
+#define LAST 1
+#define SYMBOLS 2
+#define DONE 3
+#define COUNT 4
+#define QUIET 5
+#define EMITTED 6
+#define RESCANS 7
+#define NEED 8
+#define HALF 9
+#define ZERO 10
+#define STEPS 11
