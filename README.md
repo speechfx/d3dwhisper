@@ -19,7 +19,7 @@ Any sound or film that Windows can play goes in as it is.
 
 - **The program is Java**, compiled ahead of time by [j2llvm](https://github.com/j2native/j2llvm). Direct3D 11 and Media Foundation are called straight from Java through [j2n](https://github.com/j2native/j2llvm), without a binding library.
 - **The work is done by compute shaders.** A small Java tool compiles them with Windows' own shader compiler while the project is built, and their bytecode lies in the program.
-- **The card also decides.** Choosing the next word needs a loop, and asking the card for each step and waiting for the answer would take longer than the step. So the whole loop runs on the card, for Parakeet and for Whisper, and the program only looks now and then whether it is done.
+- **The card also decides.** Choosing the next word needs a loop. It runs on the card as a whole, so that nobody waits for an answer at each step, for Parakeet and for Whisper, and the program only looks now and then whether it is done.
 - **The weights lie in panels.** How the matrices are ordered in memory made more difference than how the shader was written: with the outputs of a group of threads side by side the big model became nearly twice as fast. `tools/kernels` has the measurement.
 
 ## How fast
