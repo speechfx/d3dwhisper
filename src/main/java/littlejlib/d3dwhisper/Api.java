@@ -13,7 +13,7 @@ final class Api {
 
 	/** Loads a model. 0 when it is ready, else 1, and answer() says why. */
 	@Export(name = "d3dw_open") static int open(Address path, Address gpu, Address language) {
-		try { Gpu.open(text(gpu)); Shaders.load(); model = Model.open(text(path), text(language)); open = true; say(Gpu.card); return state = 0; }
+		try { Gpu.open(text(gpu)); Shaders.load(); model = Model.open(text(path), text(language), -1); open = true; say(Gpu.card); return state = 0; }
 		catch (IllegalArgumentException | IllegalStateException e) { say(e.getMessage()); return state = 1; }
 	}
 	/** What is said in 16 kHz mono sound: lines of begin and end in milliseconds and text, separated by tabs. 0 when it went well. */

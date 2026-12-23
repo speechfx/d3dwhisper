@@ -49,7 +49,8 @@
                         <configuration>
                             <name>d3dwhisper</name>
                             <main>${main.class}</main>
-                            <level>2</level>
+                            <level>3</level>
+                            <cpu>x86-64-v3</cpu>
                             <targets><target>windows-x64</target></targets>
                         </configuration>
                     </execution>
@@ -59,7 +60,8 @@
                         <configuration>
                             <name>d3dwhisper</name>
                             <heap>true</heap>
-                            <level>2</level>
+                            <level>3</level>
+                            <cpu>x86-64-v3</cpu>
                             <targets><target>windows-x64</target></targets>
                         </configuration>
                     </execution>

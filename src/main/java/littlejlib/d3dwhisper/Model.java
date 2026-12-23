@@ -10,9 +10,10 @@ interface Model {
 	/** Whether each piece is a line of its own, or a part of a word. */
 	boolean lines();
 
-	static Model open(String path, String language) {
+	static Model open(String path, String language, int threads) {
 		var file = Gguf.open(path);
-		return file.pieces != null ? new Whisper(file, language) : new Parakeet(file);
+		if (file.pieces != null && threads >= 0) throw new IllegalArgumentException("Whisper models run on the graphics card only");
+		return file.pieces != null ? new Whisper(file, language) : new Parakeet(file, threads);
 	}
 	static String text(List<Piece> pieces) {
 		var b = new StringBuilder(); for (var p : pieces) b.append(p.text()); return b.toString().strip();

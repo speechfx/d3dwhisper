@@ -1,5 +1,7 @@
 package littlejlib.d3dwhisper;
 
+import j2n.*;
+
 
 
 /** Parakeet's encoder, a FastConformer: from the mel picture to one vector for every 80 ms. */
@@ -44,7 +46,15 @@ final class Encoder {
 
 	/** The sines and cosines of all distances from room - 1 down to 1 - room, and three rows of rest on both sides, through each layer's own matrix. */
 	private void place() {
-		positions = room + 3; int rows = 2 * positions - 1; var table = Win.room((long) rows * dim * 4);
+		positions = room + 3; int rows = 2 * positions - 1; var table = distances(positions, dim);
+		var given = Gpu.room4((long) rows * dim4); Gpu.upload(given, table, 0, (long) rows * dim * 4); Win.free(table);
+		for (var b : blocks) { b.positions = again(b.positions, (long) (rows + 3) * dim4); b.position.run(given, b.positions, rows, Linear.NONE, 0); }
+		given.free();
+	}
+
+	/** [distance][dim]: sines and cosines from positions - 1 down to 1 - positions, each turned on from the one before. To be freed by the caller. */
+	static Address distances(int positions, int dim) {
+		var table = Win.room((2L * positions - 1) * dim * 4);
 		for (int i = 0; i < dim / 2; i++) {
 			double turn = Win.exp(-2 * i * 9.210340371976184 / dim), c = Win.cos(turn), s = Win.sin(turn), re = 1, im = 0;
 			for (int d = 0; d < positions; d++) {
@@ -53,9 +63,7 @@ final class Encoder {
 				var next = re * c - im * s; im = re * s + im * c; re = next;
 			}
 		}
-		var given = Gpu.room4((long) rows * dim4); Gpu.upload(given, table, 0, (long) rows * dim * 4); Win.free(table);
-		for (var b : blocks) { b.positions = again(b.positions, (long) (rows + 3) * dim4); b.position.run(given, b.positions, rows, Linear.NONE, 0); }
-		given.free();
+		return table;
 	}
 
 	/** Leaves the frames, already projected for the joint network, in result, and says how many. */
