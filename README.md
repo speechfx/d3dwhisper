@@ -43,7 +43,7 @@ The exe is one way to use it, neither the only nor the preferred one. It is ordi
 | made with j2llvm | 200 | 77 |
 | the same on the JVM, once it is warm | 205 | 28 |
 
-On the graphics card it makes no difference, as the shaders do the work. On the processor the j2asm loops are the same too, but LLVM makes better vector code than the JVM of the Java loops around them. Whoever wants to stay on the JVM alone could write more of those loops in j2asm. That is more work, and possible.
+On the graphics card it makes no difference, as the shaders do the work. On the processor the j2asm loops are the same too, but LLVM makes better vector code than the JVM of the Java loops around them. Whoever wants to stay on the JVM alone can write those loops with the [Java Vector API](https://openjdk.org/jeps/508), which is still in incubation, or with j2asm, or with both. We have not done that yet.
 
 We draw no line between these ways. Take the JVM or GraalVM for the app, j2llvm for the part that has to be small or fast, j2asm for the last loops, or only one of them.
 
