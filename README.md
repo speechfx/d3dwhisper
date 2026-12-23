@@ -1,6 +1,21 @@
 # d3dwhisper
 
-Speech to text on the graphics card or the processor of a Windows PC, in one file of about a third of a megabyte. Written in Java and HLSL: no JVM to install, no C, no CUDA, no Python, no other DLL than those of Windows.
+Speech to text on the graphics card or the processor of a Windows PC, in one file of about a third of a megabyte. Written in Java and HLSL.
+
+**Copy one file and it runs.** That is all there is to install:
+
+| | what you need besides the model |
+|---|---|
+| **d3dwhisper**, graphics card and processor | **0.36 MB**, one exe |
+| parakeet.cpp for the processor | 2.4 MB |
+| jinfer for the processor | 25 MB |
+| parakeet.cpp with Vulkan | 60 MB |
+| parakeet.cpp with CUDA | 170 MB, and 807 MB of NVIDIA's libraries |
+| Whisper with PyTorch and CUDA | 9.63 GB, as [measured by Const-me](https://github.com/Const-me/Whisper#features) |
+
+No JVM, no Python, no CUDA, no C runtime to install, and no DLL that Windows does not have. The graphics driver you already have is enough, from NVIDIA or AMD.
+
+**The idea comes from [Const-me/Whisper](https://github.com/Const-me/Whisper).** It showed that speech recognition on any graphics card needs only Direct3D and one small library: 431 KB of C++, no dependencies, and faster than PyTorch with CUDA in its author's test. We wanted the same in Java, and then went on: Parakeet models as well as Whisper, a way to work without a graphics card, and the reading of sound files and the program itself in the same 362 KB. It does not have everything Const-me's has, such as live sound from a microphone, and we have not compared their speed.
 
 ```
 d3dwhisper tdt-0.6b-v3-q8_0.gguf interview.mp3
