@@ -23,11 +23,11 @@ class Score {
 		return r;
 	}
 	public static void main(String[] args) throws IOException {
-		var truth = new HashMap<String, String>(); Map<String, Line> other = null; var runs = new ArrayList<String>();
-		for (int i = 1; i < args.length; i++) if (args[i].equals("--against")) other = run(args[++i]); else runs.add(args[i]);
+		var truth = new HashMap<String, String>(); Map<String, Line> other = null; int skip = 0; var runs = new ArrayList<String>();
+		for (int i = 1; i < args.length; i++) if (args[i].equals("--against")) other = run(args[++i]); else if (args[i].equals("--skip")) skip = Integer.parseInt(args[++i]); else runs.add(args[i]);
 		try (var files = Files.walk(Path.of(args[0]))) { for (var f : files.filter(p -> p.toString().endsWith(".trans.txt")).toList()) for (var l : Files.readAllLines(f)) truth.put(l.substring(0, l.indexOf(' ')), l.substring(l.indexOf(' ') + 1)); }
 		for (var name : runs) {
-			var lines = run(name).values(); int wrong = 0, all = 0, differs = 0, others = 0;
+			var lines = run(name).values().stream().skip(skip).toList(); int wrong = 0, all = 0, differs = 0, others = 0;
 			for (var l : lines) {
 				var t = words(truth.get(l.id)); wrong += distance(t, words(l.said)); all += t.size();
 				if (other != null && other.containsKey(l.id)) { var o = words(other.get(l.id).said); differs += distance(o, words(l.said)); others += o.size(); }
