@@ -2,7 +2,7 @@ package dots;
 
 import j2n.*;
 
-/** Is a plain Java loop turned into good vector code, and do Windows' threads work from j2llvm? */
+/** The 16-bit kernel of j2asm in a program of j2llvm, on several threads. It times only the sums of whole numbers. */
 public class DotBench {
 	@Import(name = "VirtualAlloc") static native Address allocate(Address at, long size, int how, int access);
 	@Import(name = "CreateThread") static native Address thread(Address security, long stack, Start start, Address given, int flags, Address id);
