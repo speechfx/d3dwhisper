@@ -2,7 +2,7 @@
 
 Speech to text on the graphics card or the processor of a Windows PC, in one file of about a third of a megabyte. Written in Java and HLSL.
 
-**Copy one file and it runs.** That is all there is to install:
+**Copy one file and it runs:** [download d3dwhisper.exe](https://github.com/littlejlib/d3dwhisper/releases/latest). It is not signed, so Windows may warn at the first start. You also need [a model](#models). That is all there is to install:
 
 | | what you need besides the model |
 |---|---|
@@ -23,7 +23,9 @@ d3dwhisper tdt-0.6b-v3-q8_0.gguf film.mp4 --srt > film.srt
 d3dwhisper ggml-base.bin talk.m4a --language de
 ```
 
-It reads two families of models:
+## Models
+
+It reads two families:
 
 - **NVIDIA's Parakeet TDT**, 25 European languages in `tdt-0.6b-v3`, from [mudler/parakeet-cpp-gguf](https://huggingface.co/mudler/parakeet-cpp-gguf). Take `tdt-0.6b-v3-q8_0.gguf` to begin with.
 - **OpenAI's Whisper**, from [ggerganov/whisper.cpp](https://huggingface.co/ggerganov/whisper.cpp): the `ggml-*.bin` files in f16 or q8_0.
@@ -36,7 +38,7 @@ The exe is one way to use it, neither the only nor the preferred one. It is ordi
 
 - **A program of its own,** `d3dwhisper.exe`, for people who want one file and nothing to install.
 - **Inside your Java program.** Your app stays on the JVM, with JavaFX, Swing or a server, and loads the part made by j2llvm as a native library of 329 KB through Java's own foreign function API (FFM). It lies in the jar, with the Java class to call it, `ApiNative`.
-- **Only the JVM, without j2llvm.** The same class files, and nothing compiled ahead of time but the shaders and the two j2asm loops, which are the same bytes in every shape: `java --enable-native-access=ALL-UNNAMED -Djava.system.class.loader=j2n.Loader -cp littlejlib-d3dwhisper-0.1-SNAPSHOT.jar;j2n-0.1.jar littlejlib.d3dwhisper.Main <model> <sound file>`
+- **Only the JVM, without j2llvm.** The same class files, and nothing compiled ahead of time but the shaders and the two j2asm loops, which are the same bytes in every shape: `java --enable-native-access=ALL-UNNAMED -Djava.system.class.loader=j2n.Loader -cp littlejlib-d3dwhisper-0.1.jar;j2n-0.1.jar littlejlib.d3dwhisper.Main <model> <sound file>`
 
 | times real time, 110m q8, higher is better | graphics card | processor |
 |---|---|---|
