@@ -1,4 +1,4 @@
-package littlejlib.d3dwhisper;
+package speechfx.d3dwhisper;
 
 import j2n.*;
 

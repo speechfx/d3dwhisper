@@ -50,13 +50,13 @@ class CompileKernels {
 	});
 
 	public static void main(String[] args) throws Exception {
-		var out = Path.of(args[0], "littlejlib", "d3dwhisper"); Files.createDirectories(out);
+		var out = Path.of(args[0], "speechfx", "d3dwhisper"); Files.createDirectories(out);
 		write(out, "Asm_Dots", asm(DOTS).bytes()); write(out, "Asm_Bytes", asm(BYTES).bytes());
 	}
 	static void write(Path out, String type, byte[] code) throws IOException {
 		var s = new StringBuilder(); for (int i = 0; i < code.length; i += 2) s.append(String.format("\\u%02x%02x", i + 1 < code.length ? code[i + 1] : 0, code[i]));
 		var text = s.toString().replace("\\u000a", "\\n").replace("\\u000d", "\\r").replace("\\u0022", "\\\"").replace("\\u005c", "\\\\");
-		Files.writeString(out.resolve(type + ".java"), "package littlejlib.d3dwhisper;\n\nfinal class " + type + " { static final int SIZE = " + code.length + "; static final String CODE = \"" + text + "\"; }\n");
+		Files.writeString(out.resolve(type + ".java"), "package speechfx.d3dwhisper;\n\nfinal class " + type + " { static final int SIZE = " + code.length + "; static final String CODE = \"" + text + "\"; }\n");
 		System.out.println(type + ": " + code.length + " bytes");
 	}
 }

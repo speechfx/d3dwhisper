@@ -1,14 +1,14 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <project xmlns="http://maven.apache.org/POM/4.0.0" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 http://maven.apache.org/xsd/maven-4.0.0.xsd">
     <modelVersion>4.0.0</modelVersion>
-    <groupId>io.github.littlejlib</groupId>
-    <artifactId>littlejlib-d3dwhisper</artifactId>
+    <groupId>io.github.speechfx</groupId>
+    <artifactId>speechfx-d3dwhisper</artifactId>
     <version>0.2-SNAPSHOT</version>
     <description>Speech recognition on the graphics card through Direct3D 11, written in Java</description>
     <properties>
         <maven.compiler.release>25</maven.compiler.release>
         <project.build.sourceEncoding>UTF-8</project.build.sourceEncoding>
-        <main.class>littlejlib.d3dwhisper.Main</main.class>
+        <main.class>speechfx.d3dwhisper.Main</main.class>
         <j2llvm.version>0.1</j2llvm.version>
     </properties>
     <dependencies>

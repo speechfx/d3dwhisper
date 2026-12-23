@@ -51,14 +51,14 @@ class CompileShaders {
 	}
 
 	public static void main(String[] args) throws Throwable {
-		var out = Path.of(args[1], "littlejlib", "d3dwhisper"); Files.createDirectories(out);
+		var out = Path.of(args[1], "speechfx", "d3dwhisper"); Files.createDirectories(out);
 		var names = new TreeMap<String, Integer>();
 		try (var files = Files.list(Path.of(args[0]))) {
 			for (var f : files.filter(p -> p.toString().endsWith(".hlsl")).sorted().toList())
 				for (var v : variants(f).entrySet()) {
 					var code = compile(v.getKey(), v.getValue()); names.put(v.getKey(), code.length);
 					var type = "Hlsl_" + v.getKey();
-					write(out.resolve(type + ".java"), "package littlejlib.d3dwhisper;\n\nfinal class " + type + " { static final int SIZE = " + code.length + "; static final String CODE = \"" + literal(code) + "\"; }\n");
+					write(out.resolve(type + ".java"), "package speechfx.d3dwhisper;\n\nfinal class " + type + " { static final int SIZE = " + code.length + "; static final String CODE = \"" + literal(code) + "\"; }\n");
 				}
 		}
 		System.out.println(names.size() + " shaders, " + names.values().stream().mapToInt(i -> i).sum() + " bytes " + names);

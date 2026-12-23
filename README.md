@@ -2,7 +2,7 @@
 
 Speech to text on the graphics card or the processor of a Windows PC, in one file of about a third of a megabyte. Written in Java and HLSL.
 
-**Copy one file and it runs:** [download d3dwhisper.exe](https://github.com/littlejlib/d3dwhisper/releases/latest). It is not signed, so Windows may warn at the first start. You also need [a model](#models). That is all there is to install:
+**Copy one file and it runs:** [download d3dwhisper.exe](https://github.com/speechfx/d3dwhisper/releases/latest). It is not signed, so Windows may warn at the first start. You also need [a model](#models). That is all there is to install:
 
 | | what you need besides the model |
 |---|---|
@@ -34,11 +34,11 @@ Any sound or film that Windows can play goes in as it is.
 
 ## Not only an exe
 
-The exe is one way to use it, neither the only nor the preferred one. It is ordinary Java, and the same sources run in three shapes. We tried each of them, with the same words as the result. All files are on the [download page](https://github.com/littlejlib/d3dwhisper/releases/latest):
+The exe is one way to use it, neither the only nor the preferred one. It is ordinary Java, and the same sources run in three shapes. We tried each of them, with the same words as the result. All files are on the [download page](https://github.com/speechfx/d3dwhisper/releases/latest):
 
 - **A program of its own,** `d3dwhisper.exe`, for people who want one file and nothing to install.
 - **Inside your Java program.** Your app stays on the JVM, with JavaFX, Swing or a server, and loads the part made by j2llvm as a native library of 329 KB through Java's own foreign function API (FFM). It lies in the jar, with the Java class to call it, `ApiNative`. Programs in C and other languages take `d3dwhisper.dll` and `d3dwhisper.h`.
-- **Only the JVM, without j2llvm.** The same class files, and nothing compiled ahead of time but the shaders and the two j2asm loops, which are the same bytes in every shape: `java --enable-native-access=ALL-UNNAMED -Djava.system.class.loader=j2n.Loader -cp littlejlib-d3dwhisper-0.1.jar;j2n-0.1.jar littlejlib.d3dwhisper.Main <model> <sound file>`
+- **Only the JVM, without j2llvm.** The same class files, and nothing compiled ahead of time but the shaders and the two j2asm loops, which are the same bytes in every shape: `java --enable-native-access=ALL-UNNAMED -Djava.system.class.loader=j2n.Loader -cp littlejlib-d3dwhisper-0.1.jar;j2n-0.1.jar littlejlib.d3dwhisper.Main <model> <sound file>`. These are the names of release 0.1; a build of the current source names the jar `speechfx-d3dwhisper` and the package `speechfx.d3dwhisper`.
 
 | times real time, 110m q8, higher is better | graphics card | processor |
 |---|---|---|
