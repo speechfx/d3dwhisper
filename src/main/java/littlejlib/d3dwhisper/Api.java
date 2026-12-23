@@ -11,9 +11,12 @@ final class Api {
 	private static String text(Address p) { if (p.toLong() == 0) return null; int n = 0; while (p.add(n).getByte() != 0) n++; return Win.text(p, n); }
 	private static Address say(String s) { Win.free(answer); answer = Win.room(s.length() * 3L + 1); Win.utf8(s, answer); return answer; }
 
-	/** Loads a model. 0 when it is ready, else 1, and answer() says why. */
-	@Export(name = "d3dw_open") static int open(Address path, Address gpu, Address language) {
-		try { Gpu.open(text(gpu)); Shaders.load(); model = Model.open(text(path), text(language), -1); open = true; say(Gpu.card); return state = 0; }
+	/** Loads a model. threads: -1 for the graphics card, 0 for the processor with a thread for each core, or how many threads. 0 when it is ready, else 1, and answer() says why. */
+	@Export(name = "d3dw_open") static int open(Address path, Address gpu, Address language, int threads) {
+		try {
+			if (threads < 0) { Gpu.open(text(gpu)); Shaders.load(); }
+			model = Model.open(text(path), text(language), threads); open = true; say(threads < 0 ? Gpu.card : "processor, " + Pool.threads + " threads"); return state = 0;
+		}
 		catch (IllegalArgumentException | IllegalStateException e) { say(e.getMessage()); return state = 1; }
 	}
 	/** What is said in 16 kHz mono sound: lines of begin and end in milliseconds and text, separated by tabs. 0 when it went well. */

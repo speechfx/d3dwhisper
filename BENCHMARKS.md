@@ -39,7 +39,7 @@ jinfer is not in this table, as it does not use graphics cards on Windows.
 
 | | |
 |---|---|
-| **d3dwhisper**, processor and card in one | **362,496** |
+| **d3dwhisper**, processor and card in one | **363,008** |
 | parakeet.cpp for the processor | 2,412,544 |
 | jinfer (with everything else it can do) | 25,168,128 |
 | parakeet.cpp, Vulkan | 59,839,488 |
@@ -48,6 +48,10 @@ jinfer is not in this table, as it does not use graphics cards on Windows.
 ### Do they hear the same?
 
 Yes. On the 30 clips every engine has 0.35 to 0.69% word errors, where one word is 0.17%. Over the first 100 clips (901 seconds) d3dwhisper has 1.99% (110m q8) and 2.04% (0.6b-v3 q8) on the processor, and 1.99 to 2.08% on the card.
+
+### j2llvm and the JVM
+
+The same class files of d3dwhisper, compiled by j2llvm and run by the JVM (Oracle JDK 25, HotSpot), 110m q8, 30 clips after 10 to warm up, in turn. On the graphics card 191 and 210 with j2llvm, 203 and 206 on the JVM. On the processor with 8 threads 74 to 79 with j2llvm, 27 to 29 on the JVM, three runs each; two earlier runs in a busier hour gave 22 and 47 with j2llvm and 14 on the JVM. The words were the same in all of them.
 
 ## The matrix products alone
 

@@ -30,6 +30,23 @@ It reads two families of models:
 
 Any sound or film that Windows can play goes in as it is.
 
+## Not only an exe
+
+The exe is one way to use it, neither the only nor the preferred one. It is ordinary Java, and the same sources run in three shapes. We tried each of them, with the same words as the result:
+
+- **A program of its own,** `d3dwhisper.exe`, for people who want one file and nothing to install.
+- **Inside your Java program.** Your app stays on the JVM, with JavaFX, Swing or a server, and loads the part made by j2llvm as a native library of 329 KB through Java's own foreign function API (FFM). It lies in the jar, with the Java class to call it, `ApiNative`.
+- **Only the JVM, without j2llvm.** The same class files, and nothing compiled ahead of time but the shaders and the two j2asm loops, which are the same bytes in every shape: `java --enable-native-access=ALL-UNNAMED -Djava.system.class.loader=j2n.Loader -cp littlejlib-d3dwhisper-0.1-SNAPSHOT.jar;j2n-0.1.jar littlejlib.d3dwhisper.Main <model> <sound file>`
+
+| times real time, 110m q8, higher is better | graphics card | processor |
+|---|---|---|
+| made with j2llvm | 200 | 77 |
+| the same on the JVM, once it is warm | 205 | 28 |
+
+On the graphics card it makes no difference, as the shaders do the work. On the processor the j2asm loops are the same too, but LLVM makes better vector code than the JVM of the Java loops around them. Whoever wants to stay on the JVM alone could write more of those loops in j2asm. That is more work, and possible.
+
+We draw no line between these ways. Take the JVM or GraalVM for the app, j2llvm for the part that has to be small or fast, j2asm for the last loops, or only one of them.
+
 ## How it works
 
 - **The program is Java**, compiled ahead of time by [j2llvm](https://github.com/j2native/j2llvm). Direct3D 11 and Media Foundation are called straight from Java through [j2n](https://github.com/j2native/j2llvm), without a binding library.
@@ -54,7 +71,7 @@ Times real time, on one laptop (Ryzen 7 5800H, RTX 3060 Laptop, Windows 11), wit
 | jinfer, Java only | 18 | 5.6 |
 | parakeet.cpp, C++ | 20 | 4.3 |
 
-All of them make about the same number of mistakes. The program has 362,496 bytes, for card and processor together.
+All of them make about the same number of mistakes. The program has 363,008 bytes, for card and processor together.
 
 \* The middle of three runs that lay far apart, as the laptop was hot and busy. The processor ran at 2.0 of its 3.2 GHz and has no AVX-512; on one that has, the authors of the others measured much more, and the order may be another. jinfer's matrix kernels alone are faster than ours. All ranges, q4 files, sizes and conditions are in [BENCHMARKS.md](BENCHMARKS.md).
 
@@ -68,7 +85,7 @@ JDK 25 and Maven on Windows:
 mvn package
 ```
 
-`target/d3dwhisper.exe` is the program; `native/windows-x64/d3dwhisper.dll` in the jar is the same as a library, with three functions: `d3dw_open`, `d3dw_transcribe`, `d3dw_answer`.
+`target/d3dwhisper.exe` is the program; `native/windows-x64/d3dwhisper.dll` in the jar is the same as a library, for the graphics card and the processor, with three functions: `d3dw_open`, `d3dw_transcribe`, `d3dw_answer`.
 
 The two loops in j2asm are in the sources as finished bytes (`Asm_Bytes.java`, `Asm_Dots.java`). `tools/CompileKernels.java` makes them, with a build of j2asm from its repository.
 

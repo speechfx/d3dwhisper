@@ -11,6 +11,8 @@ final class Dots {
 	static void load() {
 		if (ready) return; ready = true;
 		code = ready(Asm_Dots.CODE); bytes = ready(Asm_Bytes.CODE);
+		// on the JVM j2n 0.1 fails when two threads are the first to call through the same class, so both are called once here
+		four(code, code, 0, Win.scratch()); bytes(code, code, 0, Win.scratch());
 	}
 	private static Address ready(String s) {
 		var p = Win.room(4096); for (int i = 0; i < s.length(); i++) p.add(i * 2).putChar(s.charAt(i));
